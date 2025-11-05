@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Test - Basic Single-Page Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #333;
+        }
+        p {
+            margin: 10px 0;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="main-heading">Simple Test Document</h1>
+
+    <p id="intro-paragraph">
+        This is a basic single-page HTML document designed to test baseline functionality
+        of wkhtmltopdf. It contains minimal content to verify that basic element positioning
+        and coordinate tracking works correctly.
+    </p>
+
+    <p id="content-paragraph">
+        The purpose of this test file is to establish a baseline for the simplest possible
+        conversion scenario. If element location tracking fails on this document, it indicates
+        a fundamental issue with the prototype implementation.
+    </p>
+
+    <a id="test-link" href="https://wkhtmltopdf.org">Link to wkhtmltopdf website</a>
+
+    <p id="footer-paragraph">
+        This document is part of the Phase 0 test corpus for evaluating QWebPrinter-based
+        prototypes. Expected behavior: all elements should be trackable with accurate
+        coordinates on a single page.
+    </p>
+</body>
+</html>

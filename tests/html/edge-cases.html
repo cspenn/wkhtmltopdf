@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edge Cases Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        p {
+            margin: 10px 0;
+        }
+
+        /* Empty element */
+        .empty-div {
+            width: 100px;
+            height: 100px;
+            border: 2px dashed #999;
+            background-color: #f9f9f9;
+        }
+
+        /* Very small element */
+        .tiny-element {
+            width: 5px;
+            height: 5px;
+            background-color: #ff0000;
+        }
+
+        /* Very large element */
+        .huge-element {
+            width: 1000px;
+            height: 2000px;
+            background-color: #e6f2ff;
+            border: 1px solid #0066cc;
+            padding: 20px;
+        }
+
+        /* Overlapping elements */
+        .overlap-container {
+            position: relative;
+            height: 200px;
+            margin: 20px 0;
+        }
+        .overlap-1 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200px;
+            height: 150px;
+            background-color: rgba(255, 0, 0, 0.5);
+            padding: 10px;
+        }
+        .overlap-2 {
+            position: absolute;
+            top: 50px;
+            left: 100px;
+            width: 200px;
+            height: 150px;
+            background-color: rgba(0, 0, 255, 0.5);
+            padding: 10px;
+        }
+
+        /* Zero-width/height elements */
+        .zero-width {
+            width: 0;
+            height: 50px;
+            border-left: 3px solid #ff0000;
+        }
+        .zero-height {
+            width: 100px;
+            height: 0;
+            border-top: 3px solid #0000ff;
+        }
+
+        /* Hidden elements */
+        .display-none {
+            display: none;
+        }
+        .visibility-hidden {
+            visibility: hidden;
+        }
+
+        /* Negative margins */
+        .negative-margin {
+            margin-top: -20px;
+            margin-left: -10px;
+            background-color: #ffcc99;
+            padding: 10px;
+            border: 1px solid #ff9900;
+        }
+
+        /* Rotated element */
+        .rotated {
+            transform: rotate(45deg);
+            width: 100px;
+            height: 100px;
+            background-color: #cc99ff;
+            margin: 50px;
+        }
+
+        /* Scaled element */
+        .scaled {
+            transform: scale(2);
+            width: 50px;
+            height: 50px;
+            background-color: #99ffcc;
+            margin: 50px;
+        }
+
+        /* Element with overflow */
+        .overflow-container {
+            width: 200px;
+            height: 100px;
+            overflow: hidden;
+            border: 2px solid #333;
+            margin: 20px 0;
+        }
+        .overflow-content {
+            width: 400px;
+            height: 200px;
+            background-color: #ffcccc;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="main-heading">Edge Cases Test Document</h1>
+
+    <p id="intro">
+        This document tests edge cases and unusual scenarios that might cause coordinate
+        tracking to fail. These tests help identify boundary conditions and limitations
+        of the QWebPrinter prototype.
+    </p>
+
+    <h2 id="empty-elements-heading">Empty Elements</h2>
+
+    <div class="empty-div" id="empty-div"></div>
+
+    <p id="empty-explanation">
+        The empty div above has no content but has defined dimensions. Can the prototype
+        track its position? Empty elements are valid HTML and should be trackable.
+    </p>
+
+    <h2 id="tiny-elements-heading">Very Small Elements</h2>
+
+    <p id="tiny-paragraph">
+        This paragraph contains a <span class="tiny-element" id="tiny-element"></span>
+        tiny 5x5 pixel element. Can sub-centimeter elements be accurately tracked?
+    </p>
+
+    <h2 id="huge-elements-heading">Very Large Elements</h2>
+
+    <div class="huge-element" id="huge-element">
+        <p id="huge-element-content">
+            This element is 1000x2000 pixels, which will span multiple pages. How does
+            the prototype handle elements that cross page boundaries? Is the reported
+            coordinate the top of the element (on one page) even though most of the
+            element is on subsequent pages?
+        </p>
+
+        <p id="huge-element-middle" style="margin-top: 900px;">
+            This paragraph is in the middle of the huge element, likely on a different
+            page than the start of the element. Its coordinates should still be accurate.
+        </p>
+    </div>
+
+    <p id="huge-explanation">
+        Large elements that span pages present challenges for coordinate tracking. The
+        prototype must handle them gracefully.
+    </p>
+
+    <h2 id="overlapping-heading">Overlapping Elements</h2>
+
+    <div class="overlap-container" id="overlap-container">
+        <div class="overlap-1" id="overlap-1">
+            <p id="overlap-1-content">Red box (underneath)</p>
+        </div>
+        <div class="overlap-2" id="overlap-2">
+            <p id="overlap-2-content">Blue box (on top)</p>
+        </div>
+    </div>
+
+    <p id="overlap-explanation">
+        When elements overlap due to absolute positioning, both should have accurate
+        coordinates reflecting their rendered positions, not their z-order.
+    </p>
+
+    <h2 id="zero-dimensions-heading">Zero-Width and Zero-Height Elements</h2>
+
+    <div class="zero-width" id="zero-width"></div>
+    <p id="zero-width-explanation">Zero-width element above (vertical red line).</p>
+
+    <div class="zero-height" id="zero-height"></div>
+    <p id="zero-height-explanation">Zero-height element above (horizontal blue line).</p>
+
+    <p id="zero-explanation">
+        Elements with zero width or height are edge cases. They exist and have position,
+        but no area. How does elementLocation() handle them?
+    </p>
+
+    <h2 id="hidden-elements-heading">Hidden Elements</h2>
+
+    <div class="display-none" id="display-none">
+        <p id="display-none-content">This content has display: none</p>
+    </div>
+
+    <div class="visibility-hidden" id="visibility-hidden">
+        <p id="visibility-hidden-content">This content has visibility: hidden</p>
+    </div>
+
+    <p id="hidden-explanation">
+        Hidden elements (display: none or visibility: hidden) should not be tracked, as
+        they don't render in the PDF. The prototype should handle queries for these
+        elements gracefully (return null/empty or error).
+    </p>
+
+    <h2 id="negative-margins-heading">Negative Margins</h2>
+
+    <p id="negative-margin-before">Content before negative margin element.</p>
+
+    <div class="negative-margin" id="negative-margin">
+        <p id="negative-margin-content">
+            This box has negative top and left margins, pulling it up and to the left.
+            Does the prototype track its actual rendered position?
+        </p>
+    </div>
+
+    <p id="negative-margin-after">
+        Content after negative margin element (might overlap).
+    </p>
+
+    <h2 id="transforms-heading">CSS Transforms</h2>
+
+    <p id="transforms-intro">
+        CSS transforms (rotate, scale, etc.) change element rendering without changing
+        the layout flow. This is challenging for coordinate tracking.
+    </p>
+
+    <div class="rotated" id="rotated-element">
+        <p id="rotated-content">45deg</p>
+    </div>
+
+    <div class="scaled" id="scaled-element">
+        <p id="scaled-content">2x</p>
+    </div>
+
+    <p id="transforms-explanation">
+        Transformed elements: should coordinates reflect pre-transform or post-transform
+        positions? The answer depends on the use case, but the prototype should be
+        consistent and documented.
+    </p>
+
+    <h2 id="overflow-heading">Overflow Clipping</h2>
+
+    <div class="overflow-container" id="overflow-container">
+        <div class="overflow-content" id="overflow-content">
+            <p id="overflow-content-text">
+                This content is larger than its container and is clipped by overflow: hidden.
+                The visible portion is only 200x100px, but the actual content is 400x200px.
+                What coordinates are reported?
+            </p>
+        </div>
+    </div>
+
+    <p id="overflow-explanation">
+        Clipped content raises the question: should coordinates reflect the full element
+        size or just the visible portion? This edge case must be documented.
+    </p>
+
+    <h2 id="conclusion-heading">Conclusion</h2>
+
+    <p id="conclusion">
+        These edge cases test the robustness of the coordinate tracking implementation.
+        Some failures are acceptable if documented (e.g., transforms not supported), but
+        the prototype should handle common cases gracefully and not crash on unusual input.
+    </p>
+
+    <p id="final-note">
+        Expected behavior: The prototype should either (a) return accurate coordinates for
+        all these cases, or (b) fail gracefully with clear error messages for unsupported
+        scenarios. Silent failures or incorrect data are unacceptable.
+    </p>
+</body>
+</html>

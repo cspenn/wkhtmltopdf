@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table of Contents Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #0066cc;
+            font-size: 28px;
+            margin-top: 40px;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #333;
+            font-size: 22px;
+            margin-top: 30px;
+            margin-left: 20px;
+        }
+        h3 {
+            color: #666;
+            font-size: 18px;
+            margin-top: 20px;
+            margin-left: 40px;
+        }
+        p {
+            margin: 10px 0;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .content-section {
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="main-title">Table of Contents Test Document</h1>
+
+    <p id="intro">
+        This document tests the heading position tracking required for automatic Table of
+        Contents (TOC) generation. wkhtmltopdf's --toc option relies on accurate heading
+        position data to create clickable TOC entries with correct page numbers.
+    </p>
+
+    <div class="content-section">
+        <p id="toc-explanation">
+            The QWebPrinter prototype must track:
+        </p>
+        <ul>
+            <li>Heading text and level (h1, h2, h3)</li>
+            <li>Heading element ID or anchor name</li>
+            <li>Page number where heading appears</li>
+            <li>Y coordinate on the page</li>
+        </ul>
+    </div>
+
+    <h1 id="chapter-1">Chapter 1: Introduction</h1>
+
+    <p id="chapter-1-intro">
+        This is the introduction chapter. It demonstrates a top-level heading (h1) that
+        should appear in the TOC with a link to this page and position.
+    </p>
+
+    <h2 id="section-1-1">Section 1.1: Background</h2>
+
+    <div class="content-section">
+        <p id="section-1-1-content">
+            This is a subsection (h2) under Chapter 1. The TOC should show this indented
+            under Chapter 1, with accurate page number and position.
+        </p>
+    </div>
+
+    <h3 id="subsection-1-1-1">Subsection 1.1.1: Historical Context</h3>
+
+    <div class="content-section">
+        <p id="subsection-1-1-1-content">
+            This is a third-level heading (h3). The TOC should show three levels of hierarchy
+            with proper indentation and accurate position tracking.
+        </p>
+    </div>
+
+    <h3 id="subsection-1-1-2">Subsection 1.1.2: Current State</h3>
+
+    <div class="content-section">
+        <p id="subsection-1-1-2-content">
+            Another h3 subsection to test multiple headings at the same level.
+        </p>
+    </div>
+
+    <h2 id="section-1-2">Section 1.2: Objectives</h2>
+
+    <div class="content-section">
+        <p id="section-1-2-content">
+            This section outlines the objectives. Multiple h2 sections under the same h1
+            chapter test TOC hierarchy handling.
+        </p>
+    </div>
+
+    <h1 id="chapter-2">Chapter 2: Methodology</h1>
+
+    <p id="chapter-2-intro">
+        The second major chapter begins here. This tests that TOC generation works across
+        multiple top-level sections.
+    </p>
+
+    <h2 id="section-2-1">Section 2.1: Approach</h2>
+
+    <div class="content-section">
+        <p id="section-2-1-content">
+            Description of the approach. This content should push subsequent sections down
+            the page, testing Y coordinate accuracy.
+        </p>
+        <p id="section-2-1-detail">
+            Additional detail to ensure this section has substantial content. The TOC must
+            accurately reflect the position of each heading regardless of content length.
+        </p>
+    </div>
+
+    <h3 id="subsection-2-1-1">Subsection 2.1.1: Data Collection</h3>
+
+    <div class="content-section">
+        <p id="subsection-2-1-1-content">
+            Details about data collection methodology. Testing h3 under Chapter 2.
+        </p>
+    </div>
+
+    <h3 id="subsection-2-1-2">Subsection 2.1.2: Analysis Techniques</h3>
+
+    <div class="content-section">
+        <p id="subsection-2-1-2-content">
+            Information about analysis techniques used in the study.
+        </p>
+    </div>
+
+    <h2 id="section-2-2">Section 2.2: Implementation</h2>
+
+    <div class="content-section">
+        <p id="section-2-2-content">
+            Implementation details for the methodology. This section helps test TOC with
+            multiple h2 sections under Chapter 2.
+        </p>
+    </div>
+
+    <h1 id="chapter-3">Chapter 3: Results</h1>
+
+    <p id="chapter-3-intro">
+        The results chapter. Three top-level chapters ensure the TOC has meaningful hierarchy
+        to validate.
+    </p>
+
+    <h2 id="section-3-1">Section 3.1: Findings</h2>
+
+    <div class="content-section">
+        <p id="section-3-1-content">
+            Primary findings from the study. Each section should have accurate position data
+            in the TOC.
+        </p>
+    </div>
+
+    <h3 id="subsection-3-1-1">Subsection 3.1.1: Quantitative Results</h3>
+
+    <div class="content-section">
+        <p id="subsection-3-1-1-content">
+            Quantitative analysis results. Testing deep hierarchy in TOC generation.
+        </p>
+    </div>
+
+    <h3 id="subsection-3-1-2">Subsection 3.1.2: Qualitative Results</h3>
+
+    <div class="content-section">
+        <p id="subsection-3-1-2-content">
+            Qualitative analysis results. Another h3 to test multiple subsections.
+        </p>
+    </div>
+
+    <h2 id="section-3-2">Section 3.2: Discussion</h2>
+
+    <div class="content-section">
+        <p id="section-3-2-content">
+            Discussion of the results and their implications. This tests TOC accuracy near
+            the end of the document.
+        </p>
+    </div>
+
+    <h1 id="chapter-4">Chapter 4: Conclusions</h1>
+
+    <p id="chapter-4-intro">
+        Final chapter with conclusions. The TOC should accurately reflect all headings
+        throughout the document with correct page numbers and positions.
+    </p>
+
+    <h2 id="section-4-1">Section 4.1: Summary</h2>
+
+    <div class="content-section">
+        <p id="section-4-1-content">
+            Summary of key points from the entire document.
+        </p>
+    </div>
+
+    <h2 id="section-4-2">Section 4.2: Future Work</h2>
+
+    <div class="content-section">
+        <p id="section-4-2-content">
+            Recommendations for future research and development. The final section ensures
+            TOC generation works correctly through the end of the document.
+        </p>
+    </div>
+
+    <p id="final-note">
+        This document has 4 h1 headings (chapters), 8 h2 headings (sections), and 6 h3
+        headings (subsections) for a total of 18 TOC entries. All should be tracked
+        accurately with correct page numbers and positions.
+    </p>
+</body>
+</html>

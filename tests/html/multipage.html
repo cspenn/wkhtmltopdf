@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multipage Test - Page Breaking and Page Numbers</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #333;
+            margin-top: 30px;
+        }
+        p {
+            margin: 10px 0;
+        }
+        .page-break-before {
+            page-break-before: always;
+        }
+        .large-content {
+            height: 800px;
+            background-color: #f0f0f0;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="page1-heading">Page 1 - Multipage Test Document</h1>
+
+    <p id="page1-intro">
+        This document is designed to span multiple pages (at least 3) to test page number
+        determination and element positioning across page boundaries. Each section should
+        appear on a different page or span page breaks.
+    </p>
+
+    <p id="page1-paragraph1">
+        The first page contains this introductory content. The purpose is to verify that
+        elements on the first page have correct coordinates and page numbers (page 1).
+    </p>
+
+    <p id="page1-paragraph2">
+        This paragraph also appears on page 1. Links should be trackable:
+        <a id="page1-link1" href="https://wkhtmltopdf.org">wkhtmltopdf website</a> and
+        <a id="page1-link2" href="#page3-heading">link to page 3</a>.
+    </p>
+
+    <div class="large-content" id="page1-spacer">
+        <h2 id="page1-spacer-heading">Large Content Block</h2>
+        <p id="page1-spacer-content">
+            This is a large content block designed to force a page break. It should push
+            the following content onto page 2. The height is set to 800px to ensure we
+            exceed typical page height.
+        </p>
+    </div>
+
+    <h1 id="page2-heading">Page 2 - Content After Natural Page Break</h1>
+
+    <p id="page2-paragraph1">
+        This content should appear on page 2 due to the large content block above forcing
+        a natural page break. Element positions here should reflect page 2 coordinates.
+    </p>
+
+    <p id="page2-paragraph2">
+        Another paragraph on page 2. Testing that page numbers are correctly determined:
+        <a id="page2-link1" href="https://github.com/wkhtmltopdf">GitHub repo</a> and
+        <a id="page2-link2" href="#page1-heading">back to page 1</a>.
+    </p>
+
+    <div class="large-content" id="page2-spacer">
+        <h2 id="page2-spacer-heading">Another Large Block</h2>
+        <p id="page2-spacer-content">
+            This second large block ensures we have content spanning onto page 3. The test
+            should verify that elements are correctly assigned to their respective pages.
+        </p>
+    </div>
+
+    <h1 id="page3-heading" class="page-break-before">Page 3 - Explicit Page Break</h1>
+
+    <p id="page3-paragraph1">
+        This section uses an explicit page-break-before CSS property to ensure it starts
+        on a new page. This tests both natural and CSS-forced page breaks.
+    </p>
+
+    <p id="page3-paragraph2">
+        Content on page 3 should have correct page numbers and coordinates. Links here:
+        <a id="page3-link1" href="https://example.com">external link</a> and
+        <a id="page3-link2" href="#page2-heading">link to page 2</a>.
+    </p>
+
+    <h2 id="page3-subheading">Subsection on Page 3</h2>
+
+    <p id="page3-paragraph3">
+        This subsection helps test heading position tracking across multiple pages. The
+        Table of Contents generation feature relies on accurate heading position data.
+    </p>
+
+    <p id="page3-paragraph4">
+        Final paragraph on page 3. This test validates that:
+    </p>
+
+    <ul id="page3-list">
+        <li id="page3-list-item1">Page numbers are correctly determined for all elements</li>
+        <li id="page3-list-item2">Coordinates are accurate within each page</li>
+        <li id="page3-list-item3">Links across pages maintain correct position data</li>
+        <li id="page3-list-item4">Page breaks (natural and CSS) are handled correctly</li>
+    </ul>
+
+    <div class="large-content" id="page3-spacer">
+        <h2 id="page3-spacer-heading">Optional Fourth Page</h2>
+        <p id="page3-spacer-content">
+            If this content causes a fourth page, that's acceptable. The more pages we test,
+            the better we can verify page number calculation accuracy.
+        </p>
+    </div>
+
+    <h1 id="page4-heading">Page 4 - Final Page (Optional)</h1>
+
+    <p id="page4-paragraph1">
+        If a fourth page is generated, this content should appear on it with correct
+        coordinates and page number (page 4).
+    </p>
+
+    <p id="page4-paragraph2">
+        Links back to earlier pages:
+        <a id="page4-link1" href="#page1-heading">Page 1</a>,
+        <a id="page4-link2" href="#page2-heading">Page 2</a>,
+        <a id="page4-link3" href="#page3-heading">Page 3</a>.
+    </p>
+</body>
+</html>

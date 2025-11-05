@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Headers and Footers Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        p {
+            margin: 10px 0;
+        }
+        .content-block {
+            height: 700px;
+            background-color: #f9f9f9;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+        }
+        /* Header and footer styles for when rendered with --header-html/--footer-html */
+        .page-header {
+            text-align: center;
+            padding: 15px;
+            background-color: #0066cc;
+            color: white;
+            border-bottom: 2px solid #004999;
+        }
+        .page-footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+            border-top: 2px solid #000;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="main-heading">Headers and Footers Test Document</h1>
+
+    <p id="intro-paragraph">
+        This document tests header and footer height calculations. When used with
+        --header-html and --footer-html options, the header and footer heights must
+        be accurately measured to calculate correct content coordinates.
+    </p>
+
+    <h2 id="purpose-heading">Purpose</h2>
+
+    <p id="purpose-paragraph">
+        The QWebPrinter prototype must be able to:
+    </p>
+
+    <ul id="purpose-list">
+        <li id="purpose-item1">Measure header height accurately</li>
+        <li id="purpose-item2">Measure footer height accurately</li>
+        <li id="purpose-item3">Adjust content coordinates based on header/footer heights</li>
+        <li id="purpose-item4">Handle multi-page documents with consistent header/footer</li>
+    </ul>
+
+    <div class="content-block" id="content-block-1">
+        <h2 id="page1-content-heading">Page 1 Content Block</h2>
+        <p id="page1-content-paragraph">
+            This large content block ensures the document spans multiple pages. Each page
+            should have a header and footer when rendered with appropriate command-line options.
+        </p>
+        <p id="page1-measurement-point">
+            MEASUREMENT POINT: This paragraph should account for header height when calculating
+            its Y coordinate. If header is 50px, content should start at Y=50 + margin.
+        </p>
+    </div>
+
+    <h1 id="page2-heading">Page 2 - Testing Header/Footer Consistency</h1>
+
+    <p id="page2-paragraph1">
+        This content should appear on page 2, also with a header at the top and footer at
+        the bottom. The header and footer heights should be consistent across all pages.
+    </p>
+
+    <p id="page2-paragraph2">
+        Element coordinates on this page must account for the header height. If the header
+        is 50px tall, all Y coordinates should be offset by 50px plus any margins.
+    </p>
+
+    <div class="content-block" id="content-block-2">
+        <h2 id="page2-content-heading">Page 2 Content Block</h2>
+        <p id="page2-content-paragraph">
+            Another large block to force content onto page 3. Testing header/footer on
+            the second page ensures consistency.
+        </p>
+        <p id="page2-measurement-point">
+            MEASUREMENT POINT: Y coordinate should reflect position relative to content area
+            (after header, before footer).
+        </p>
+    </div>
+
+    <h1 id="page3-heading">Page 3 - Final Header/Footer Test</h1>
+
+    <p id="page3-paragraph1">
+        The third page provides additional validation that header and footer heights remain
+        consistent throughout the document.
+    </p>
+
+    <p id="page3-paragraph2">
+        If any page has incorrect header/footer height calculations, element positions will
+        be inaccurate. This test validates consistency across all pages.
+    </p>
+
+    <h2 id="footer-note-heading">Footer Note</h2>
+
+    <p id="footer-note-paragraph">
+        The footer is typically smaller than the header (maybe 30-40px vs 50-60px). The
+        prototype must measure both independently and use them correctly when calculating
+        content area dimensions and element positions.
+    </p>
+
+    <div style="height: 200px;" id="final-spacer">
+        <p id="final-paragraph">
+            Final content to ensure page 3 is complete. Footer should appear at the bottom
+            of this page.
+        </p>
+    </div>
+</body>
+</html>

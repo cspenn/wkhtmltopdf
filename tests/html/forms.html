@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms Test - Form Field Positioning</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        form {
+            max-width: 600px;
+        }
+        .form-group {
+            margin: 20px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        input[type="checkbox"],
+        input[type="radio"] {
+            margin-right: 5px;
+        }
+        .checkbox-group,
+        .radio-group {
+            margin: 5px 0;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="form-title">Form Field Positioning Test</h1>
+
+    <p id="form-intro">
+        This document tests the accuracy of form field coordinate tracking. Each form element
+        has an ID that can be used to verify its position in the generated PDF.
+    </p>
+
+    <form id="test-form">
+        <div class="form-group">
+            <h2 id="text-inputs-heading">Text Inputs</h2>
+            <label for="input-name">Name:</label>
+            <input type="text" id="input-name" name="name" placeholder="Enter your name">
+
+            <label for="input-email">Email:</label>
+            <input type="email" id="input-email" name="email" placeholder="Enter your email">
+        </div>
+
+        <div class="form-group">
+            <h2 id="textarea-heading">Textarea</h2>
+            <label for="textarea-comments">Comments:</label>
+            <textarea id="textarea-comments" name="comments" placeholder="Enter your comments here"></textarea>
+        </div>
+
+        <div class="form-group">
+            <h2 id="checkboxes-heading">Checkboxes</h2>
+            <div class="checkbox-group">
+                <input type="checkbox" id="checkbox-option1" name="option1" value="option1">
+                <label for="checkbox-option1" style="display: inline;">Option 1</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="checkbox-option2" name="option2" value="option2">
+                <label for="checkbox-option2" style="display: inline;">Option 2</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="checkbox-option3" name="option3" value="option3">
+                <label for="checkbox-option3" style="display: inline;">Option 3</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <h2 id="radio-buttons-heading">Radio Buttons</h2>
+            <div class="radio-group">
+                <input type="radio" id="radio-choice1" name="choice" value="choice1">
+                <label for="radio-choice1" style="display: inline;">Choice A</label>
+            </div>
+            <div class="radio-group">
+                <input type="radio" id="radio-choice2" name="choice" value="choice2">
+                <label for="radio-choice2" style="display: inline;">Choice B</label>
+            </div>
+            <div class="radio-group">
+                <input type="radio" id="radio-choice3" name="choice" value="choice3">
+                <label for="radio-choice3" style="display: inline;">Choice C</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <h2 id="select-heading">Select Dropdown</h2>
+            <label for="select-country">Country:</label>
+            <select id="select-country" name="country">
+                <option value="">Select a country</option>
+                <option value="us">United States</option>
+                <option value="uk">United Kingdom</option>
+                <option value="ca">Canada</option>
+                <option value="au">Australia</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <button type="submit" id="submit-button">Submit Form</button>
+        </div>
+    </form>
+
+    <p id="form-footer">
+        This test validates that form field coordinates are accurately captured using
+        elementLocation(). This is critical for interactive PDF forms where field positions
+        must be precise.
+    </p>
+</body>
+</html>

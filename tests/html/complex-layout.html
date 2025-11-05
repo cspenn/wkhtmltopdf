@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complex Layout Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        p {
+            margin: 10px 0;
+        }
+
+        /* Table with borders */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #0066cc;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        /* Floated elements */
+        .float-left {
+            float: left;
+            width: 45%;
+            margin-right: 10px;
+            padding: 15px;
+            background-color: #e6f2ff;
+            border: 2px solid #0066cc;
+        }
+        .float-right {
+            float: right;
+            width: 45%;
+            margin-left: 10px;
+            padding: 15px;
+            background-color: #ffe6e6;
+            border: 2px solid #cc0000;
+        }
+        .clear {
+            clear: both;
+        }
+
+        /* Absolute positioning */
+        .relative-container {
+            position: relative;
+            height: 300px;
+            background-color: #f9f9f9;
+            border: 2px solid #666;
+            margin: 20px 0;
+        }
+        .absolute-top-left {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 150px;
+            padding: 10px;
+            background-color: #ffcc00;
+            border: 1px solid #ff9900;
+        }
+        .absolute-bottom-right {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 150px;
+            padding: 10px;
+            background-color: #99ff99;
+            border: 1px solid #00cc00;
+        }
+        .absolute-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            padding: 10px;
+            background-color: #ff99cc;
+            border: 1px solid #cc0066;
+            text-align: center;
+        }
+
+        /* Multi-column layout (may not be fully supported in older WebKit) */
+        .multi-column {
+            column-count: 2;
+            column-gap: 30px;
+            column-rule: 1px solid #ccc;
+            margin: 20px 0;
+        }
+
+        /* Fixed dimensions */
+        .fixed-box {
+            width: 200px;
+            height: 100px;
+            background-color: #cce5ff;
+            border: 2px solid #0066cc;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        /* Nested elements */
+        .nested-container {
+            padding: 20px;
+            background-color: #f0f0f0;
+            border: 2px solid #999;
+            margin: 20px 0;
+        }
+        .nested-level-1 {
+            padding: 15px;
+            background-color: #e0e0e0;
+            border: 2px solid #777;
+            margin: 10px;
+        }
+        .nested-level-2 {
+            padding: 10px;
+            background-color: #d0d0d0;
+            border: 2px solid #555;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="main-heading">Complex Layout Test Document</h1>
+
+    <p id="intro">
+        This document tests coordinate accuracy in complex CSS layouts including tables,
+        floats, absolute positioning, and nested elements. These scenarios are more
+        challenging than simple linear layouts.
+    </p>
+
+    <h2 id="table-heading">Table with Borders</h2>
+
+    <table id="test-table">
+        <thead>
+            <tr>
+                <th id="table-header-1">Column 1</th>
+                <th id="table-header-2">Column 2</th>
+                <th id="table-header-3">Column 3</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td id="table-cell-1-1">Row 1, Cell 1</td>
+                <td id="table-cell-1-2">Row 1, Cell 2</td>
+                <td id="table-cell-1-3">Row 1, Cell 3</td>
+            </tr>
+            <tr>
+                <td id="table-cell-2-1">Row 2, Cell 1</td>
+                <td id="table-cell-2-2">Row 2, Cell 2</td>
+                <td id="table-cell-2-3">Row 2, Cell 3</td>
+            </tr>
+            <tr>
+                <td id="table-cell-3-1">Row 3, Cell 1</td>
+                <td id="table-cell-3-2">Row 3, Cell 2</td>
+                <td id="table-cell-3-3">Row 3, Cell 3</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p id="table-explanation">
+        Table cells should have accurate coordinates that reflect their position within
+        the table structure. Borders and padding must be accounted for.
+    </p>
+
+    <h2 id="floats-heading">Floated Elements</h2>
+
+    <div class="float-left" id="float-left-box">
+        <h3 id="float-left-heading">Left Float</h3>
+        <p id="float-left-content">
+            This box is floated left. Its coordinates should reflect its floated position,
+            not its position in the document flow.
+        </p>
+    </div>
+
+    <div class="float-right" id="float-right-box">
+        <h3 id="float-right-heading">Right Float</h3>
+        <p id="float-right-content">
+            This box is floated right. Coordinate tracking must handle float positioning
+            correctly.
+        </p>
+    </div>
+
+    <div class="clear"></div>
+
+    <p id="floats-explanation">
+        Floated elements are removed from normal document flow. The prototype must accurately
+        track their rendered positions, not their logical positions in the HTML.
+    </p>
+
+    <h2 id="absolute-positioning-heading">Absolute Positioning</h2>
+
+    <div class="relative-container" id="relative-container">
+        <div class="absolute-top-left" id="absolute-top-left">
+            <p id="absolute-top-left-content">Top Left</p>
+        </div>
+
+        <div class="absolute-center" id="absolute-center">
+            <p id="absolute-center-content">Centered with Transform</p>
+        </div>
+
+        <div class="absolute-bottom-right" id="absolute-bottom-right">
+            <p id="absolute-bottom-right-content">Bottom Right</p>
+        </div>
+    </div>
+
+    <p id="absolute-explanation">
+        Absolutely positioned elements are placed relative to their containing block.
+        Coordinates must reflect final rendered position, including CSS transforms.
+    </p>
+
+    <h2 id="multi-column-heading">Multi-Column Layout (If Supported)</h2>
+
+    <div class="multi-column" id="multi-column-content">
+        <p id="column-paragraph-1">
+            This content is laid out in multiple columns. If the browser supports CSS
+            columns, coordinate tracking becomes more complex as content flows across
+            columns before flowing down the page.
+        </p>
+        <p id="column-paragraph-2">
+            Second paragraph in the column layout. Element positions must account for
+            column width and gaps.
+        </p>
+        <p id="column-paragraph-3">
+            Third paragraph. If this wraps to a second column, its X coordinate should
+            reflect the column offset, not the left edge of the content area.
+        </p>
+        <p id="column-paragraph-4">
+            Fourth paragraph to ensure we have enough content to potentially span columns
+            and test coordinate accuracy in multi-column layouts.
+        </p>
+    </div>
+
+    <h2 id="nested-heading">Nested Elements with Borders and Padding</h2>
+
+    <div class="nested-container" id="nested-container">
+        <p id="nested-outer-content">Outer container with padding and border.</p>
+
+        <div class="nested-level-1" id="nested-level-1">
+            <p id="nested-level-1-content">First level of nesting.</p>
+
+            <div class="nested-level-2" id="nested-level-2">
+                <p id="nested-level-2-content">
+                    Second level of nesting. Coordinates must account for all ancestor
+                    padding, borders, and margins.
+                </p>
+                <a id="nested-link" href="https://example.com">Link in nested context</a>
+            </div>
+        </div>
+    </div>
+
+    <p id="nested-explanation">
+        Nested elements with padding and borders require coordinate calculations that
+        account for all containing elements' box model properties.
+    </p>
+
+    <h2 id="fixed-dimensions-heading">Fixed Dimension Elements</h2>
+
+    <div style="overflow: hidden;">
+        <div class="fixed-box" id="fixed-box-1">
+            <p id="fixed-box-1-content">Fixed 200x100px box</p>
+        </div>
+
+        <div class="fixed-box" id="fixed-box-2">
+            <p id="fixed-box-2-content">Another fixed box</p>
+        </div>
+
+        <div class="fixed-box" id="fixed-box-3">
+            <p id="fixed-box-3-content">Third fixed box</p>
+        </div>
+    </div>
+
+    <p id="conclusion">
+        This test validates coordinate accuracy in complex layouts. If the prototype handles
+        all these cases correctly, it should work reliably for real-world HTML documents.
+    </p>
+</body>
+</html>

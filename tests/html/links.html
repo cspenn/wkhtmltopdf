@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links Test - Link Mapping and Positioning</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        p {
+            margin: 10px 0;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: underline;
+        }
+        .link-section {
+            margin: 20px 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="page-title">Link Mapping Test Document</h1>
+
+    <p id="intro">
+        This document tests the accuracy of link position tracking using elementLocation().
+        It contains various types of links including external URLs, internal anchors, and
+        mailto links.
+    </p>
+
+    <div class="link-section">
+        <h2 id="external-links-heading">External Links</h2>
+        <p id="external-links-paragraph">
+            Here are some external links:
+            <a id="link-external-1" href="https://wkhtmltopdf.org">wkhtmltopdf website</a>,
+            <a id="link-external-2" href="https://github.com/wkhtmltopdf/wkhtmltopdf">GitHub repository</a>, and
+            <a id="link-external-3" href="https://qt.io">Qt website</a>.
+        </p>
+    </div>
+
+    <div class="link-section">
+        <h2 id="internal-links-heading">Internal Links (Named Anchors)</h2>
+        <p id="internal-links-paragraph">
+            Navigate to: <a id="link-anchor-1" href="#section-1">Section 1</a>,
+            <a id="link-anchor-2" href="#section-2">Section 2</a>, or
+            <a id="link-anchor-3" href="#section-3">Section 3</a>.
+        </p>
+    </div>
+
+    <div class="link-section">
+        <h2 id="mailto-links-heading">Mailto Links</h2>
+        <p id="mailto-paragraph">
+            Contact us: <a id="link-mailto-1" href="mailto:test@example.com">test@example.com</a> or
+            <a id="link-mailto-2" href="mailto:support@wkhtmltopdf.org">support@wkhtmltopdf.org</a>.
+        </p>
+    </div>
+
+    <h2 id="section-1">Section 1 - Target for Internal Link</h2>
+    <p id="section-1-content">
+        This is the content of section 1. The link above should correctly identify this
+        location as a target. This tests whether internal anchor positioning works correctly.
+    </p>
+
+    <h2 id="section-2">Section 2 - Another Target</h2>
+    <p id="section-2-content">
+        This is the content of section 2. Multiple internal links help verify that
+        coordinate tracking works consistently across different anchor targets.
+    </p>
+
+    <h2 id="section-3">Section 3 - Final Target</h2>
+    <p id="section-3-content">
+        This is the content of section 3. The test should verify that all three anchor
+        links have accurate position data in the generated PDF.
+    </p>
+
+    <div class="link-section">
+        <h2 id="inline-links-heading">Inline Links in Paragraphs</h2>
+        <p id="inline-paragraph">
+            This paragraph contains <a id="link-inline-1" href="https://example.com/page1">inline link 1</a>
+            in the middle of text, followed by more text, then
+            <a id="link-inline-2" href="https://example.com/page2">inline link 2</a>, and finally
+            <a id="link-inline-3" href="https://example.com/page3">inline link 3</a> at the end.
+            This tests coordinate accuracy for links embedded within flowing text.
+        </p>
+    </div>
+</body>
+</html>
